@@ -16,7 +16,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{
 svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* blue sign */
 .top{background:var(--sign);color:#fff;padding-block:14px 22px}
-.bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.bar h1{font-size:19px;font-weight:800}.bar a{color:#fff;font-size:15px}
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.bar h1{font-size:19px;font-weight:800;line-height:1.2}.bar p{font-size:14px;line-height:1.3;margin-top:2px;white-space:nowrap}.bar a{color:#fff;font-size:15px}
 #pos{margin-top:12px;font-size:clamp(25px,6.6vw,38px);font-weight:800;line-height:1.08;text-wrap:balance}#sub{margin-top:5px;font-size:16px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .two button{min-height:52px;border-radius:10px;border:2px solid #fff;background:none;color:#fff;font-weight:700;padding:6px 10px;display:flex;gap:9px;align-items:center;justify-content:center;line-height:1.15}
@@ -67,7 +67,7 @@ dialog::backdrop{background:#000000a6}.dh{display:flex;justify-content:space-bet
 .q{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 </style></head><body>
 <header class="top"><div class="w">
-<div class="bar"><h1>Rest Area</h1><a href="https://bintoix-dev.github.io/ev-planner/">EV Road Trip Planner</a></div>
+<div class="bar"><div><h1>Rest Area</h1><p>Engineered by&nbsp;IB&nbsp;™</p></div><a href="https://bintoix-dev.github.io/ev-planner/">EV Road Trip Planner</a></div>
 <p id="pos" aria-live="polite"></p><p id="sub"></p>
 <div class="two"><button id="gps"></button><button id="man"></button></div>
 <p id="msg" role="status" hidden></p><div id="dirs"></div>
