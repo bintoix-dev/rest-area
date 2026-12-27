@@ -1,5 +1,5 @@
 // Network first, always checked with the server (GitHub Pages allows a 10 minute browser cache); keeps the last opened version for areas without signal. The cache prefix must differ from other sites on the same address.
-const C='mampir-df1bd3bc31';
+const C='mampir-551f461053';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.webmanifest','icon-192.png'].map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mampir-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;

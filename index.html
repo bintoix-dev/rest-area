@@ -130,7 +130,7 @@ dialog::backdrop{background:#000000a6}.dh{display:flex;justify-content:space-bet
 <footer><div class="w"><p>Jarak dan menit adalah perkiraan. Fasilitas, tenant, dan daya SPKLU bisa berubah: cek PLN Mobile atau Google Maps sebelum mengandalkannya.</p>
 <p>Toilet, musala, dan tempat makan mengikuti standar rest area, belum dicek satu per satu. Sumber: catatan perjalanan pribadi, spklu.web.id (Des 2026), daftar rest area Jasa Marga lewat detikcom (Mar 2025), GridOto (Mar 2025), dan Medcom (Des 2026). Tipe A/B/C: Mojok (2023) dan Fortune IDN (Mar 2026), dikosongkan bila datanya meragukan. SPBU dan sebagian merek: Overture Maps (Des 2026), belum dicek satu per satu, jadi merek dan lokasi bisa berubah atau meleset. BBM per SPBU: daftar SPBU tanpa Pertalite dari Pertamina lewat detikFinance (Mei 2026) dan daftar Pertamax Green 95 lewat Otodriver (Jun 2026). Selain itu hanya kebiasaan umum per merek. Nama dan KM exit tol: Wikipedia (Des 2026), exit untuk tiap tujuan adalah perkiraan. Bentuk jalan tol dan sebagian lokasi: © kontributor OpenStreetMap, Overture Maps. Perkiraan BBM (uji coba): isi tangki dan hasil uji konsumsi dari OtoDriver, GridOto, Otomotifnet, detikOto, Autofun, Carmudi, dan Oto.com, harga dari Bisnis.com (22 Des 2026). Ketinggian: Terrain Tiles di AWS (Mapzen, antara lain dari SRTM). Hitungannya kasar dan bukan pengganti penunjuk BBM di mobil.</p>
 <p>Lokasi Anda hanya dipakai di HP ini dan tidak dikirim ke mana pun, kecuali Anda membuka tautan Google Maps. Tujuan akhir dan perhentian juga hanya disimpan di HP ini, dan terkirim ke Google Maps saat Anda membuka rutenya. Saat menyetir, minta penumpang yang mengoperasikan.</p>
-<p id="ver">Versi 27 Des 2026, 23.15 WIB</p></div></footer>
+<p id="ver">Versi 27 Des 2026, 23.24 WIB</p></div></footer>
 <div id="wb" hidden></div>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h3 id="dt"></h3><button id="dx">Tutup</button></div><div class="db" id="db"></div></dialog>
 <script>
@@ -284,7 +284,7 @@ const bbEff=b=>b.e*BF.v[b.v][1]*BF.p[b.p][1];
    acc km of streets before the toll road, end {d toll km, far km of streets after it} or null, S [{id,d,b,ok}] fuel stops by distance}
    use(d) litres for d km and far litres after the toll road, when hills count (heights() in app.js).
    Auto drives as far as R allows, then fills up to F. dry: 1 next stop out of reach, 2 no stops left but below R at the end; low: somewhere below R */
-function bbPlan(o){const{R,F}=o,use=o.use||(d=>(Math.min(d,o.acc)/BST+Math.max(0,d-o.acc))/o.e),tot=o.end?use(o.end.d)+(o.far??o.end.far/BST/o.e):null,stops=[];let f=o.n,p=0,low=0,dry=0;
+function bbPlan(o){const{R,F}=o,use=o.use||(d=>(Math.min(d,o.acc)/BST+Math.max(0,d-o.acc))/o.e),tot=o.end?use(o.end.d)+(o.far??o.end.far/BST/o.e):null,stops=[];let f=o.n,p=0,low=0,dry=0,go=0;
  const add=(c,to,l)=>{const left=f-(c.u-p),fill=Math.max(0,to-left);if(l)low=1;stops.push({id:c.id,n:c.n,d:c.d,u:c.u,left,fill,low:l});f=left+fill;p=c.u};
  const A=o.S.map(s=>({...s,u:use(s.d)}));
  if(o.md===1)for(const s of A){if(o.on[s.id])add(s,o.on[s.id],f-(s.u-p)<R-.01?1:0)}
@@ -293,14 +293,16 @@ function bbPlan(o){const{R,F}=o,use=o.use||(d=>(Math.min(d,o.acc)/BST+Math.max(0
   let c=a.filter(s=>s.ok).pop()||a.filter(s=>s.b===1).pop()||a.pop(),l=0;
   if(!c){c=S.filter(s=>s.b===1&&f-(s.u-p)>0)[0]||S.filter(s=>f-(s.u-p)>0)[0];l=1}
   if(!c){dry=S.length?1:2;break}
-  /* Next: on to the following SPBU, also when that is below R, as long as the tank lasts */
-  const nx=c=>{const q=S.filter(s=>s.u>c.u+.01&&f-(s.u-p)>0);return q.find(s=>s.b===1)||q[0]};
-  for(let q;o.nx?.includes(c.id)&&(q=nx(c));){c=q;l=f-(c.u-p)<R-.01?1:0}
+  /* Next: on to the following SPBU, also when that is below R, until the tank would be at 0%; after the last SPBU on to the destination */
+  const Z=o.t*.005,fin=tot!==null&&f-(tot-p)>Z,G=S.filter(s=>f-(s.u-p)>Z),off=s=>o.nx?.includes(s.id);
+  if(off(c)){const q=G.find(s=>s.u>c.u+.01&&!off(s));c=q||(fin?null:G.filter(s=>s.b===1).pop()||c);l=c&&f-(c.u-p)<R-.01?1:0}
+  if(!c){go=1;break}
   if(F-f+c.u-p<1){dry=2;break}
-  const q=nx(c);add(c,F,l);stops[stops.length-1].nx=q&&q.n;if(tot===null)break}
+  /* what Next would do here: the following full SPBU (a modular one if there is no other); nxi all stops passed over for it */
+  const H=G.filter(s=>s.u>c.u+.01),q=H.find(s=>s.b===1)||H[0];add(c,F,l);Object.assign(stops[stops.length-1],{nx:q?q.n:fin?'tujuan':'',nxi:S.filter(s=>s.u>=c.u&&(!q||s.u<q.u)).map(s=>s.id)});if(tot===null)break}
  /* litres on arrival at d, with these stops done */
  const at=u=>{const s=stops.filter(s=>s.u<u-.001).pop();return s?s.left+s.fill-(u-s.u):o.n-u},end=tot===null?null:at(tot);
- return{R,use,tot,stops,low,dry,end,at:d=>at(use(d)),empty:stops.some(s=>s.left<0)}}
+ return{R,use,tot,stops,low,dry,go,end,at:d=>at(use(d)),empty:stops.some(s=>s.left<0)}}
 /* hills: extra litres per metre up, about 1.7 l per 1,000 m for a car of 1.7 t (m g h at 30% efficiency); a heavier, thirstier car needs more. Going down gives back 60% of that, but the engine never needs less than 15% of level driving */
 const BUP=e=>.0017*Math.sqrt(17/e),BDN=.6;
 /* litres for one stretch: km on the level times the road factor, and the height difference */
@@ -702,9 +704,9 @@ const bpc=x=>`± ${lt(x)} (${Math.round(x/st.bb.t*100)}%)`;
 /* mark on each rest area: green enough, orange fill up here, red below the limit */
 const bst=id=>bp&&bp.list&&bp.stops.some(s=>s.id===id&&s.fill>.01)?' fi':'';
 function bcard(x){if(!bp||!bp.list||x.r.id===st.at)return'';const b=st.bb,id=x.r.id,s=bp.stops.find(s=>s.id===id),v=s?s.left:bp.at(x.d),can=bp.S.some(y=>y.id===id),lo=v<bp.R-.1,i=s?Math.ceil(s.fill-.01):0,t=v<=0?'BBM habis sebelum sampai sini':`Sisa BBM ${bpc(v)}`,sk=!b.md&&can&&b.sk.includes(id),nx=!b.md&&can&&!s&&!sk&&b.nx.includes(id);
- return`<div class="bc ${i?'on':lo?'lo':'ok'}"><p>${ic('fuel')}<span>${s?`<b>${i?`Isi di sini ± ${i} l`:'Belum perlu isi'}</b>${i?`, ±&nbsp;${rp(i*b.r)}`:''}<br>`:''}${t}${lo&&v>0?`<br>Di bawah batas ${b.l}%`:''}${sk?'<br>Tempat isi ini dilewati':nx?'<br>Isi digeser ke SPBU berikutnya':''}</span></p>${s?`${b.md?`<label>Sampai <select data-bt="${id}">${[50,60,70,80,90,100].map(q=>`<option value="${q}" ${b.on[id]===q?'selected':''}>${q}%</option>`).join('')}</select></label>`:s.nx?`<button data-bn="${id}">Next: ${esc(s.nx)}</button>`:''}<button data-${b.md?'bi':'bs'}="${id}">${b.md?'Batal':'Lewati'}</button>`:nx?`<button data-bn="${id}">Isi di sini saja</button>`:sk?`<button data-bs="${id}">Pakai lagi</button>`:b.md===1&&can?`<button data-bi="${id}">Isi di sini</button>`:''}</div>`}
+ return`<div class="bc ${i?'on':lo?'lo':'ok'}"><p>${ic('fuel')}<span>${s?`<b>${i?`Isi di sini ± ${i} l`:'Belum perlu isi'}</b>${i?`, ±&nbsp;${rp(i*b.r)}`:''}<br>`:''}${t}${lo&&v>0?`<br>Di bawah batas ${b.l}%`:''}${sk?'<br>Tempat isi ini dilewati':nx?'<br>Digeser dengan Next':''}</span></p>${s?`${b.md?`<label>Sampai <select data-bt="${id}">${[50,60,70,80,90,100].map(q=>`<option value="${q}" ${b.on[id]===q?'selected':''}>${q}%</option>`).join('')}</select></label>`:s.nx?`<button data-bn="${id}">Next: ${esc(s.nx)}</button>`:''}<button data-${b.md?'bi':'bs'}="${id}">${b.md?'Batal':'Lewati'}</button>`:nx?`<button data-bn="${id}">Isi di sini saja</button>`:sk?`<button data-bs="${id}">Pakai lagi</button>`:b.md===1&&can?`<button data-bi="${id}">Isi di sini</button>`:''}</div>`}
 /* buttons on the cards; true if it was one of these */
-function bact(x){const b=st.bb,tog=(a,i)=>a.includes(i)?a.filter(q=>q!==i):[...a,i];if(x.bs)b.sk=tog(b.sk,x.bs);else if(x.bn)b.nx=tog(b.nx,x.bn);else if(x.bi){b.on={...b.on};if(b.on[x.bi])delete b.on[x.bi];else b.on[x.bi]=b.g}else return;draw();return 1}
+function bact(x){const b=st.bb,tog=(a,i)=>a.includes(i)?a.filter(q=>q!==i):[...a,i];if(x.bs)b.sk=tog(b.sk,x.bs);else if(x.bn){const s=bp.stops.find(s=>s.id===x.bn);b.nx=s?[...new Set([...b.nx,...s.nxi])]:b.nx.filter(q=>q!==x.bn)}else if(x.bi){b.on={...b.on};if(b.on[x.bi])delete b.on[x.bi];else b.on[x.bi]=b.g}else return;draw();return 1}
 $('out').addEventListener('change',e=>{const i=e.target.dataset.bt;if(i){st.bb.on={...st.bb.on,[i]:+e.target.value};draw()}});
 /* one line under the button: the plan in short */
 function bsum(){const b=st.bb,P=bp;if(b.h)return'Tanda BBM ditutup';let t=`${esc(bname(b))}, sisa ${bpc(bnow())}`;if(!P)return t;const names=P.stops.map(s=>s.n.replace('KM ','')).join(', '),w=t=>`<br><span class="bw">${t}</span>`;
