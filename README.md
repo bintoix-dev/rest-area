@@ -1,4 +1,4 @@
-# Rest Area
+# Rest Area, SPBU, SPKLU
 
 Rest area, SPKLU, dan SPBU terdekat: https://bintoix-dev.github.io/rest-area/
 
