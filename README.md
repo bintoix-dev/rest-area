@@ -1,5 +1,5 @@
 # Rest Area
 
-Rest area dan SPKLU terdekat di jalan tol: https://bintoix-dev.github.io/rest-area/
+Rest area, SPKLU, dan SPBU terdekat: https://bintoix-dev.github.io/rest-area/
 
-Jarak, menit, dan fasilitas adalah perkiraan. Sebagian lokasi: © kontributor OpenStreetMap.
+Jarak, menit, dan fasilitas adalah perkiraan. SPBU: Overture Maps. Bentuk jalan tol dan sebagian lokasi: © kontributor OpenStreetMap, Overture Maps.
