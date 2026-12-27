@@ -130,7 +130,7 @@ dialog::backdrop{background:#000000a6}.dh{display:flex;justify-content:space-bet
 <footer><div class="w"><p>Jarak dan menit adalah perkiraan. Fasilitas, tenant, dan daya SPKLU bisa berubah: cek PLN Mobile atau Google Maps sebelum mengandalkannya.</p>
 <p>Toilet, musala, dan tempat makan mengikuti standar rest area, belum dicek satu per satu. Sumber: catatan perjalanan pribadi, spklu.web.id (Des 2026), daftar rest area Jasa Marga lewat detikcom (Mar 2025), GridOto (Mar 2025), dan Medcom (Des 2026). Tipe A/B/C: Mojok (2023) dan Fortune IDN (Mar 2026), dikosongkan bila datanya meragukan. SPBU dan sebagian merek: Overture Maps (Des 2026), belum dicek satu per satu, jadi merek dan lokasi bisa berubah atau meleset. BBM per SPBU: daftar SPBU tanpa Pertalite dari Pertamina lewat detikFinance (Mei 2026) dan daftar Pertamax Green 95 lewat Otodriver (Jun 2026). Selain itu hanya kebiasaan umum per merek. Nama dan KM exit tol: Wikipedia (Des 2026), exit untuk tiap tujuan adalah perkiraan. Bentuk jalan tol dan sebagian lokasi: © kontributor OpenStreetMap, Overture Maps. Perkiraan BBM (uji coba): isi tangki dan hasil uji konsumsi dari OtoDriver, GridOto, Otomotifnet, detikOto, Autofun, Carmudi, dan Oto.com, harga dari Bisnis.com (22 Des 2026). Ketinggian: Terrain Tiles di AWS (Mapzen, antara lain dari SRTM). Hitungannya kasar dan bukan pengganti penunjuk BBM di mobil.</p>
 <p>Lokasi Anda hanya dipakai di HP ini dan tidak dikirim ke mana pun, kecuali Anda membuka tautan Google Maps. Tujuan akhir dan perhentian juga hanya disimpan di HP ini, dan terkirim ke Google Maps saat Anda membuka rutenya. Saat menyetir, minta penumpang yang mengoperasikan.</p>
-<p id="ver">Versi 27 Des 2026, 23.24 WIB</p></div></footer>
+<p id="ver">Versi 27 Des 2026, 23.34 WIB</p></div></footer>
 <div id="wb" hidden></div>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h3 id="dt"></h3><button id="dx">Tutup</button></div><div class="db" id="db"></div></dialog>
 <script>
@@ -408,8 +408,11 @@ function jdir(){if(!st.to)return null;const g=goalCity()?.x,p=loc(),tc=!st.off&&
  const fr=st.off||RING[st.c];if(homeAt(g,5))return fr?(p[1]>107.36||p[1]>106.82&&p[0]<-6.2&&p[0]>-6.42?'i':null):(tc||st.c==='ml'||st.c==='sj')&&st.dir==='B'?'i':null;
  return g[1]>107.36&&(fr?p[1]>106.5&&p[1]<106.95&&p[0]<-6.2&&p[0]>-6.45:tc&&st.dir==='A'&&st.s<48)?'o':null}
 const jway=()=>{const d=jdir(),v=d&&st.jv[d];return v&&JV[v]?{d,v,...JV[v]}:null};
+const jp=x=>({v:1,j:1,x:[x[0],x[1]],n:x[2],w:x[0]+'%2C'+x[1]});
 /* its points that are still ahead */
-function jpts(){const j=jway();if(!j)return[];const p=loc();if(j.d==='i'&&!st.off&&(st.c==='tj'||st.c==='bd')&&st.s<=j.lv[0])return[];return j[j.d].filter(x=>j.d==='o'?p[1]<x[1]-.01:p[1]>x[1]+.01).map(x=>({v:1,j:1,x:[x[0],x[1]],n:x[2],w:x[0]+'%2C'+x[1]}))}
+function jpts(){const j=jway();if(!j)return[];const p=loc();if(j.d==='i'&&!st.off&&(st.c==='tj'||st.c==='bd')&&st.s<=j.lv[0])return[];
+ /* position set by hand at the start of the Jakarta-Cikampek road (KM 10 is what the page opens with): Google Maps starts from where the phone really is, so the chosen road counts */
+ if(j.d==='o'&&st.m!=='gps'&&!st.off&&(st.c==='tj'||st.c==='bd'))return st.s<=10?j.o.map(jp):[];return j[j.d].filter(x=>j.d==='o'?p[1]<x[1]-.01:p[1]>x[1]+.01).map(jp)}
 /* rest areas the chosen road does not pass: MBZ is elevated from KM 10 to 48 and has none; JORR 2 joins at KM 24 */
 const gone=r=>{const j=jway(),k=r.c&&(r.c.tj??r.c.bd);return!!j&&k!=null&&r.s===(j.d==='o'?'A':'B')&&(j.v==='mbz'?k<48:j.v!=='dk'&&k<24)};
 const jnote=n=>{const j=n&&jway();return j?`<p class="gn">${n} rest area tidak dilewati, karena Anda memilih lewat ${esc(j.n)}. <button data-gn>${goneOn?'Sembunyikan':'Tampilkan'}</button> <button data-jo>Ganti jalur</button></p>`:''};
@@ -427,7 +430,7 @@ function jshow(){const d=jtab,k=d==='o'?0:1,g=st.to&&goalCity()?.x,act=jdir()===
  ${row('','Otomatis','Google Maps yang memilih','')}${Object.keys(JV).filter(v=>H[v]).map(v=>row(v,JV[v].n,JV[v].r,cost(v),JV[v].no)).join('')}
  <p class="rs">Google Maps menampilkan waktu tempuh dan macet saat itu, langsung ke ${d==='o'?'KM 57':esc(own?st.to.n:h)} tanpa perhentian. ${d==='i'?'Cek sebelum KM 48, karena dari MBZ tidak bisa belok ke Cibitung.':'Cek sebelum masuk tol.'}${cur==='mbz'?' Pastikan rutenya menyebut Jalan Layang MBZ, karena Maps bisa memilih jalur bawah.':''}</p>
  ${!cur?'':act?`<div class="jb${stages(st.wp).length>1?'':' one'}">${stg()}</div>`:`<p class="rs"><b>Pilihan ini disimpan.</b> ${d==='o'?'Dipakai di "Buka rute" saat posisi Anda masih di sekitar Jakarta dan tujuan akhirnya ke arah timur.':'Dipakai di "Buka rute" saat tujuan akhirnya di sekitar tempat pulang di atas dan arah Anda ke Jakarta.'}</p>${d==='i'&&!homeAt(g,5)?`<button class="more" data-jg="${esc(h)}">Jadikan ${esc(h)} tujuan akhir</button>`:''}`}`)}
-const jbtn=()=>{const d=jdir(),j=jway();return`<button id="jk"><span><b>Lewat mana di Jakarta?</b><small>${j?`${d==='o'?'Pergi':'Pulang'} lewat ${esc(j.n)}`:'Cek waktu dan biaya tiap jalur'}</small></span></button>`};
+const jbtn=()=>{const d=jdir(),j=jway();return`<button id="jk"><span><b>Lewat mana di Jakarta?</b><small>${j?`${d==='o'?'Pergi':'Pulang'} lewat ${esc(j.n)}${d==='o'&&!jpts().length?`<br><span class="bw">${st.off||st.m==='gps'?'Sudah terlewat dari posisi Anda':`Tidak ikut ke rute, karena posisi Anda di KM ${kmN(st.c,st.s)}. Ganti posisi atau pakai GPS`}</span>`:''}`:'Cek waktu dan biaya tiap jalur'}</small></span></button>`};
 const goto=()=>{const j=jal(),x=j&&(j.v.x||j.p.x),t=st.to.q;return j&&!/^-?[\d.]+,/.test(t)&&!t.replace(j.p.rest,'')?j.p.q||(x?x.join(','):t):t};
 const VIA=/[\s,(]*(?<![a-z])(?:via|lewat|exit|keluar(?: di)?)(?![a-z]).*$/i;
 /* the whole way: stops in their order, with the pass-through points put where they fit best, cut into links Google Maps accepts */
