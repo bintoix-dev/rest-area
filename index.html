@@ -171,7 +171,7 @@ dialog::backdrop{background:#000000a6}.dh{display:flex;justify-content:space-bet
 <footer><div class="w"><p>Jarak dan menit adalah perkiraan. Fasilitas, tenant, dan daya SPKLU bisa berubah: cek PLN Mobile atau Google Maps sebelum mengandalkannya.</p>
 <p>Toilet, musala, dan tempat makan mengikuti standar rest area, belum dicek satu per satu. Sumber: catatan perjalanan pribadi, spklu.web.id (Des 2026), daftar rest area Jasa Marga lewat detikcom (Mar 2025), GridOto (Mar 2025), dan Medcom (Des 2026). Tipe A/B/C: Mojok (2023) dan Fortune IDN (Mar 2026), dikosongkan bila datanya meragukan. SPBU dan sebagian merek: Overture Maps (Des 2026), belum dicek satu per satu, jadi merek dan lokasi bisa berubah atau meleset. BBM per SPBU: daftar SPBU tanpa Pertalite dari Pertamina lewat detikFinance (Mei 2026) dan daftar Pertamax Green 95 lewat Otodriver (Jun 2026). Selain itu hanya kebiasaan umum per merek. Nama dan KM exit tol: Wikipedia (Des 2026), exit untuk tiap tujuan adalah perkiraan. Bentuk jalan tol dan sebagian lokasi: © kontributor OpenStreetMap, Overture Maps. Perkiraan BBM (uji coba): isi tangki dan hasil uji konsumsi dari OtoDriver, GridOto, Otomotifnet, detikOto, Autofun, Carmudi, dan Oto.com, harga dari Bisnis.com (22 Des 2026). Ketinggian: Terrain Tiles di AWS (Mapzen, antara lain dari SRTM). Hitungannya kasar dan bukan pengganti penunjuk BBM di mobil.</p>
 <p>Lokasi Anda hanya dipakai di HP ini dan tidak dikirim ke mana pun, kecuali Anda membuka tautan Google Maps. Tujuan akhir dan perhentian juga hanya disimpan di HP ini, dan terkirim ke Google Maps saat Anda membuka rutenya. Nama tempat yang Anda cari di peta dikirim ke OpenStreetMap untuk dicarikan. Saat menyetir, minta penumpang yang mengoperasikan.</p>
-<p id="ver">Versi 29 Des 2026, 17.02 WIB</p></div></footer>
+<p id="ver">Versi 29 Des 2026, 20.45 WIB</p></div></footer>
 <div id="wb" hidden></div>
 <div id="pr"></div>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h3 id="dt"></h3><button id="dx">Tutup</button></div><div class="db" id="db"></div></dialog>
@@ -350,6 +350,8 @@ MOBIL.push(...[['Toyota','Yaris Cross Hybrid',36,23.8,30],['Toyota','Yaris 1.5 b
 ['Hyundai','Santa Fe Hybrid',67,16,19],['Chery','Tiggo 8 CSH (PHEV)',51,19,22,1],['Jaecoo','J7 SHS (PHEV)',60,18,21,1],['GWM','Haval H6 Hybrid',61,16,19],['Mazda','CX-60 mild hybrid',58,11,14],['Mazda','CX-80',70,11,14],
 ['Toyota','Camry Hybrid',50,20,23],['Toyota','Corolla Altis Hybrid',43,21,24],['Honda','Civic RS e:HEV (hybrid)',40,20,23],['Honda','Accord RS e:HEV (hybrid)',56,18,21]]
  .map(([b,n,t,a,z,k])=>[b,n,t,0,k===2?(a+z)/2:Math.round((a+z)*.8)/2,0,`Angka umum${k===1?' dalam mode hybrid, saat baterai sudah terpakai':''}: 1 : ${n1(a)}${z>a?` sampai ${n1(z)}`:''}, belum dicek dengan uji tol. Di sini dipakai angka yang ${k===2?'di tengahnya':'lebih hati-hati'}.`]));
+/* asked by Bintoi 29 Dec 2026: Kijang Innova Reborn 2.4 diesel; toll test detikOto 18, otomotifnet 17.8 (2016) and 19 at 100 km/h; tank 55 (Auto2000). The one before it, 2.5 (2KD-FTV, until 2015): Cipularang toll road 16 (otomotifnet 2011 and the Reborn comparison) */
+MOBIL.push(['Toyota','Innova Reborn 2.4 diesel',55,18,14.5,1],['Toyota','Innova 2.5 diesel (sebelum Reborn)',55,16,13,1]);
 /* Rp per litre, Jakarta area, 22 Dec 2026 (bisnis.com); last value: diesel */
 const BBM=[['Pertalite',10000,0],['Pertamax',15950,0],['Pertamax Turbo',19600,0],['Biosolar',6800,1],['Dexlite',23700,1],['Pertamina Dex',25200,1]];
 /* rough factors on the km per litre */
