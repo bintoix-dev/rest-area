@@ -89,7 +89,7 @@ dialog::backdrop{background:#000000a6}.dh{display:flex;justify-content:space-bet
 #ql button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:50px;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-weight:700;padding:8px 6px}#ql span{overflow-wrap:anywhere}#ql small{font-weight:400;color:var(--dim);text-align:right;flex:0 1 45%}.qh{font-weight:700;margin:16px 0 4px;color:var(--dim)}button.via{color:var(--link)!important;background:var(--field)!important;border-color:var(--line)!important}
 /* QR code for the car screen */
 .dh button{flex:none}
-#car,#sv{width:100%;min-height:44px;margin-top:10px;border:1.5px solid #ffffffa6;border-radius:9px;background:none;color:#fff;font-size:16px;padding:4px 12px}#car[aria-pressed=true]{background:#fff;color:#0a3f86}
+#car,#sv,#pb{width:100%;min-height:44px;margin-top:10px;border:1.5px solid #ffffffa6;border-radius:9px;background:none;color:#fff;font-size:16px;padding:4px 12px}#car[aria-pressed=true]{background:#fff;color:#0a3f86}
 .qw{display:flex;flex-direction:column;gap:14px}.qc{display:block;width:min(100%,340px,60dvh);margin:0 auto;border-radius:8px}@media(min-width:560px) and (max-height:620px){dialog{width:min(760px,100vw)}.qw{flex-direction:row;align-items:center}.qc{flex:none;width:min(46%,66dvh);margin:0}}
 .jl{display:grid;gap:8px;margin-top:12px}.jl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;text-align:left;min-height:56px;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:none;line-height:1.35}.jl small{grid-column:1/-1;font-size:15px;color:var(--dim)}.jl [aria-pressed=true]{border:3px solid var(--sign);background:var(--soft);padding:9.5px 11.5px}.jl span{font-size:14px;font-weight:700;border-radius:6px;padding:3px 8px;background:var(--soft)}.jl [aria-pressed=true] span{background:var(--bg)}.jl .jw{background:var(--go)!important;color:var(--goink)}
 .hv{margin-top:12px;font-size:16px;line-height:1.4}.sgn{margin-top:18px;font-size:16px}.jp{margin-top:6px}
@@ -159,12 +159,25 @@ dialog::backdrop{background:#000000a6}.dh{display:flex;justify-content:space-bet
 .ft{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:16px;line-height:1.4}.ft:empty{display:none}
 
 .jl b i{display:block;font-style:normal;font-weight:400;font-size:15px}.ju{margin:2px 0 -2px 18px;font-size:15px;color:var(--dim)}.jl .js{margin-left:18px}.xr{flex-basis:100%;grid-column:1/-1}
+
+/* driving view: one screen, no scrolling; letters grow with the row */
+#pb small{display:block;font-size:14px;line-height:1.3}
+#pj{position:fixed;inset:0;z-index:20;background:var(--sign);color:#fff;display:flex;flex-direction:column;overflow:hidden;padding:calc(6px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}#pj[hidden]{display:none}body:has(#pj:not([hidden])){overflow:hidden}
+.pt{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}.pt p{min-width:0;font-size:16px;line-height:1.25}.pt b{display:block;overflow-wrap:anywhere}.pt small{font-size:14px}.pt small.w{color:#ffd000;font-weight:700}.pt button{display:inline-block}.pt button::first-letter{text-transform:uppercase}.pt i{font-style:normal}.pt button,.pz button{flex:none;min-height:44px;border:0;border-radius:9px;background:#fff;color:#0a3f86;font:inherit;font-weight:700;font-size:16px;line-height:1.2;padding:4px 14px}
+.pr{flex:1;min-height:0;list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column}.pr li{--f:clamp(17px,min(5.6dvh,5.6vw),38px);flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;border-top:1.5px solid #ffffff59;overflow:hidden}.pr li.g{border-top-width:3px;border-top-color:#fff}
+.pr .n{min-width:0}.pr .n b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:var(--f);line-height:1.15;font-weight:800}.pr .n span{display:block;font-size:max(14px,calc(var(--f)*.6));line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr .v{display:grid;grid-template-columns:repeat(3,auto);align-items:baseline;justify-content:end;column-gap:calc(var(--f)*.7);white-space:nowrap;font-size:var(--f);line-height:1.15;font-variant-numeric:tabular-nums;text-align:right}.pr .v b{font-size:1.25em;font-weight:800;min-width:3.9em}.pr .v span{min-width:5.4em}.pr .v span+span{min-width:5.2em}.pr.o .v{opacity:.6}
+.pz{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;font-size:clamp(20px,5dvh,32px);line-height:1.3}
+.pr li.m{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:max(16px,calc(var(--f)*.75))}.pr li.m button{min-height:44px;border:0;border-radius:9px;background:#fff;color:#0a3f86;font:inherit;font-weight:700;padding:4px 14px}
+@media(max-width:600px){.pr .v{column-gap:8px}.pr .v b,.pr .v span,.pr .v span+span{min-width:0}.pr .v b{width:3.4em}.pr .v span{width:5em;font-size:.9em}.pr .v span+span{width:5.3em}}
+@media(max-width:560px) and (min-height:420px){.pr .v b,.pr .v span,.pr .v span+span{width:auto}.pr li{--f:clamp(17px,min(3.3dvh,6.6vw),34px);grid-template-columns:minmax(0,1fr);align-content:center;row-gap:2px}.pr .n b{-webkit-line-clamp:1}.pr .v{grid-template-columns:1.1fr 1fr auto;justify-content:stretch;text-align:left;column-gap:8px}.pr .v b,.pr .v span,.pr .v span+span{min-width:0}.pr .v span{font-size:.9em}.pt{align-items:flex-start}.pt b{font-size:15px}.pt button i{display:none}}
+@media(max-height:440px){.pr .n b{-webkit-line-clamp:1}}
+@media print{#pj{display:none!important}}
 </style></head><body>
 <header class="top"><div class="w">
 <div class="bar"><h1>Rest Area, SPBU, SPKLU</h1><a href="https://bintoix-dev.github.io/Kulineran/">Kuliner</a></div><div class="bar"><p>Engineered by&nbsp;IB&nbsp;™</p><a href="https://bintoix-dev.github.io/ev-planner/">EV Road Trip Planner</a></div>
 <p id="pos" aria-live="polite"></p><div class="sr"><p id="sub"></p><button id="rs">Reset</button></div>
 <div class="two"><button id="gps"></button><button id="man"></button></div>
-<button id="car"></button><button id="sv"></button>
+<button id="pb">Tampilan perjalanan<small>3 rest area di depan, mengikuti GPS</small></button><button id="car"></button><button id="sv"></button>
 <p id="msg" role="status" hidden></p><div id="tm"><button id="usetol" hidden>Saya di tol ini</button><label id="tl"><span>Jam berangkat</span><b id="tv"></b><input id="ti" type="time" aria-label="Jam berangkat"></label><button id="tn" hidden>Pakai jam sekarang</button></div><div class="to" id="to"></div><p id="ta"></p><div id="dirs"></div>
 </div></header>
 <main class="w">
@@ -174,8 +187,9 @@ dialog::backdrop{background:#000000a6}.dh{display:flex;justify-content:space-bet
 <footer><div class="w"><p>Jarak dan menit adalah perkiraan. Fasilitas, tenant, dan daya SPKLU bisa berubah: cek PLN Mobile atau Google Maps sebelum mengandalkannya.</p>
 <p>Toilet, musala, dan tempat makan mengikuti standar rest area, belum dicek satu per satu. Sumber: catatan perjalanan pribadi, spklu.web.id (Des 2026), daftar rest area Jasa Marga lewat detikcom (Mar 2025), GridOto (Mar 2025), dan Medcom (Des 2026). Tipe A/B/C: Mojok (2023) dan Fortune IDN (Mar 2026), dikosongkan bila datanya meragukan. SPBU dan sebagian merek: Overture Maps (Des 2026), belum dicek satu per satu, jadi merek dan lokasi bisa berubah atau meleset. BBM per SPBU: daftar SPBU tanpa Pertalite dari Pertamina lewat detikFinance (Mei 2026) dan daftar Pertamax Green 95 lewat Otodriver (Jun 2026). Selain itu hanya kebiasaan umum per merek. Nama dan KM exit tol: Wikipedia (Des 2026), exit untuk tiap tujuan adalah perkiraan. Bentuk jalan tol dan sebagian lokasi: © kontributor OpenStreetMap, Overture Maps. Perkiraan BBM (uji coba): isi tangki dan hasil uji konsumsi dari OtoDriver, GridOto, Otomotifnet, detikOto, Autofun, Carmudi, dan Oto.com, harga dari Bisnis.com (22 Des 2026). Ketinggian: Terrain Tiles di AWS (Mapzen, antara lain dari SRTM). Hitungannya kasar dan bukan pengganti penunjuk BBM di mobil.</p>
 <p>Lokasi Anda hanya dipakai di HP ini dan tidak dikirim ke mana pun, kecuali Anda membuka tautan Google Maps. Tujuan akhir dan perhentian juga hanya disimpan di HP ini, dan terkirim ke Google Maps saat Anda membuka rutenya. Nama tempat yang Anda cari di peta dikirim ke OpenStreetMap untuk dicarikan. Saat menyetir, minta penumpang yang mengoperasikan.</p>
-<p id="ver">Versi 2 Jan 2027, 02.41 WIB</p></div></footer>
+<p id="ver">Versi 2 Jan 2027, 06.49 WIB</p></div></footer>
 <div id="wb" hidden></div>
+<section id="pj" aria-label="Tampilan perjalanan" hidden></section>
 <div id="pr"></div>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h3 id="dt"></h3><button id="dx">Tutup</button></div><div class="db" id="db"></div></dialog>
 <dialog id="yn" role="alertdialog" aria-labelledby="yt" aria-describedby="yi"><h3 id="yt"></h3><p id="yi"></p><div><button id="yx">Tidak</button><button id="yy"></button></div></dialog>
@@ -641,7 +655,7 @@ function dirs(){const{c,s}=st,o=[],n=x=>D.cor[x];
 /* the ring roads around Jakarta have no rest areas: show those on the roads they lead to */
 const ring=()=>!st.off&&!!RING[st.c];
 const ahead=()=>ring()?aheadR():D.ra.filter(r=>r.s===st.dir&&st.c in r.c).map(r=>({r,d:(r.c[st.c]-st.s)*(st.dir==='A'?1:-1)})).filter(x=>x.d>.2||x.r.id===st.at).sort((a,b)=>a.d-b.d);
-const vel=()=>st.m==='gps'&&speed>30?speed:V0;
+let vx=0;const vel=()=>vx||(st.m==='gps'&&speed>30?speed:V0);
 const mins=d=>{const m=Math.max(1,Math.round(d/vel()*60));return m<60?`±${m} menit`:`±${Math.floor(m/60)} jam ${m%60?m%60+' mnt':''}`};
 /* off the toll road: straight line x 1.3, 35 km/h near by and 55 km/h further away */
 const rough=d=>{const k=d*1.3,m=Math.max(1,Math.round((Math.min(k,25)/35+Math.max(0,k-25)/70)*60));return m<60?`±${m} menit`:`±${Math.floor(m/60)} jam ${m%60?m%60+' mnt':''}`};
@@ -1064,7 +1078,7 @@ function seek(){const T=kind();let h=modes();
  h+=u.slice(0,n).map(v=>v.r?`<ul class="sp">${st.tab===2?raB(v.r,v.d):raS(v.r,v.d)}</ul>`:`<div class="eh"><b>${v.t?esc(v.k):`Exit ${esc(v.n)}`}</b><span>${dist(v.d)} lagi${v.t?', jalan biasa':`, KM ${kmN(v.c,v.k)}`}</span></div><ul class="sp">${v.l.slice(0,2).map(y=>srow(y,'',`+${dist(y.d)}`,v.t?'dari pusat kota':'dari exit')).join('')}</ul>${v.l.length>2?`<button class="more" data-c="${esc(JSON.stringify({n:v.t?v.k:'Exit '+v.n,x:v.x}))}">Lihat ${v.l.length} ${T} di sekitar ${v.t?esc(v.k):'exit ini'}</button>`:''}`).join('')||`<p class="nil">Tidak ada ${T} yang cocok di depan.</p>`;
  if(u.length>n)return h+'<button class="more" id="more">Tampilkan lebih jauh</button>';
  return h+(near.length?`<div class="eh"><b>Sekitar tujuan</b><span>${esc(gc.n)}</span></div><ul class="sp">${near.map(y=>srow(y,'',dist(y.d),'dari tujuan')).join('')}</ul><button class="more" data-c="${esc(JSON.stringify(gc))}">Lihat semua di sekitar ${esc(gc.n)}</button>`:'')}
-function draw(){const g=st.m==='gps';
+function draw(){if(st.pj){pjd();return save()}$('pj').hidden=true;const g=st.m==='gps';
  $('pos').textContent=st.off?st.off[2]:`Tol ${sec(st.c,st.s)}, KM ${kmN(st.c,st.s)}`;
  $('sub').textContent=g?(fix?`GPS aktif${speed>5?`, ${Math.round(speed)} km/jam`:''}, akurasi ±${Math.round(fix.acc)} m`:'Mencari lokasi…'):st.off?'Posisi dipilih manual':'Dipilih manual, rata-rata 75 km/jam';
  $('gps').innerHTML=ic('gps')+(g?'GPS aktif':'Pakai GPS');$('gps').className=g?'on':'';$('gps').setAttribute('aria-pressed',g);$('man').innerHTML=ic('list')+'Pilih manual';
@@ -1080,11 +1094,11 @@ function draw(){const g=st.m==='gps';
 /* GPS */
 function onFix(p){const c=p.coords,n={lat:c.latitude,lon:c.longitude,acc:c.accuracy,t:p.timestamp};
  if(fix){const dt=(n.t-fix.t)/36e5,v=c.speed!=null&&c.speed>=0?c.speed*3.6:dt>0?hav(fix.lat,fix.lon,n.lat,n.lon)/dt:0;if(v<200)speed=speed?speed*.7+v*.3:v}else if(c.speed>0)speed=c.speed*3.6;
- fix=n;note='';bmove(n);const l=snap(n.lat,n.lon),k=l.find(x=>x.c===st.c),b=forced&&k&&k.d<15?k:k&&k.d<=l[0].d+.3?k:l[0];
+ fix=n;n.at=Date.now();note='';bmove(n);const l=snap(n.lat,n.lon),k=l.find(x=>x.c===st.c),b=forced&&k&&k.d<15?k:k&&k.d<=l[0].d+.3?k:l[0];
  if(b.d<=b.tol||forced&&b.d<15){st.off=null;if(b.c!==st.c){st.c=b.c;ref=null}st.s=b.s;
   if(!ref)ref=b.s;else if(Math.abs(b.s-ref)>.4){const d=b.s>ref?'A':'B';if(d!==st.dir)st.dir=d;ref=b.s}
  }else{forced=false;ref=null;st.off=[n.lat,n.lon,'Di luar tol']}
- if(!busy())draw()}
+ if(st.pj)seen();if(!busy())draw()}
 let forced=false;
 function stop(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;fix=null;ref=null;speed=0;forced=false;st.m='man';lock?.release?.().catch(()=>{});lock=null}
 function gps(){if(st.m==='gps'){stop();if(st.off)st.off[2]='Lokasi GPS terakhir';note='';return draw()}
@@ -1109,7 +1123,7 @@ function seekMap(t,cb,back,info,keep){const p=Cari.at(t),bk=(keep?`<button class
 /* chosen stops in the header, in one line under the destination, each with its own delete button; wu0 = the stops before the last deletion, for 12 seconds */
 let wu0=null;
 const sline=()=>st.wp.length?`<span class="wz">Singgah ${st.wp.map((x,i,a)=>`<span class="wi"><b>${esc(x.n)}</b><button data-hx="${esc(x.w)}" aria-label="Hapus ${esc(x.n)}">✕</button>${i<a.length-1?', ':''}</span>`).join(' ')}</span>`:'';
-const slist=()=>{const w=st.wp;return w.length>1||wu0?`<div class="wa">${wu0?`<p class="hu" role="status">${wu0.wp.length-w.length>1?'Semua tempat singgah':esc(wu0.wp.find(x=>!w.some(y=>y.w===x.w))?.n||'Tempat singgah')} dihapus. <button data-hu>Urungkan</button></p>`:''}${w.length>1?'<button data-ho>Atur urutan</button><button data-ha>Hapus semua</button>':''}</div>`:''};
+const slist=()=>{const w=st.wp;return w.length>1||wu0||pvis.length?`<div class="wa">${pvis.length?`<p class="hu">Sudah disinggahi, dilepas dari rute: ${esc(pvis.join(', '))}.</p>`:''}${wu0?`<p class="hu" role="status">${wu0.wp.length-w.length>1?'Semua tempat singgah':esc(wu0.wp.find(x=>!w.some(y=>y.w===x.w))?.n||'Tempat singgah')} dihapus. <button data-hu>Urungkan</button></p>`:''}${w.length>1?'<button data-ho>Atur urutan</button><button data-ha>Hapus semua</button>':''}</div>`:''};
 function unstop(w){const o=wu0={wp:st.wp,wo:st.wo};st.wp=w?st.wp.filter(x=>x.w!==w):[];if(!st.wp.length)st.wo=0;draw();setTimeout(()=>{if(wu0===o){wu0=null;if(!busy())draw()}},12000)}
 /* a stop of any kind: rest areas ahead, the destination list, or the map */
 function sing(v=''){if(!st.to)return goal();const E=way(),R=(E?enroute(E):st.off?[]:ahead()).filter(y=>!gone(y.r));
@@ -1134,7 +1148,7 @@ function goal(v){show('Tujuan akhir',`<label for="gt">Ketik tempat atau alamat, 
  $('gl').onclick=e=>{if(e.target.closest('#gf'))return map();const b=e.target.closest('[data-g]');if(!b)return;const[i,j]=b.dataset.g.split(',');const x=GL[i][1][j];put({n:x.n,q:x.q})};
  const map=keep=>{const t=$('gt').value.trim();seekMap(t,x=>put({n:x.n,q:x.q||x.xy.join(','),x:x.xy}),()=>goal(t),null,keep)};
  $('gs').onclick=()=>{const v=$('gt').value;if(!(st.to&&v.trim()===st.to.n)&&Cari.pc(v)&&!Cari.at(v.trim()))return map();const d=st.to&&v.trim()===st.to.n?st.to:dest(v);if(!d){$('ge').hidden=false;$('ge').textContent=d===false?'Tautan singkat Google Maps belum bisa dibaca. Tulis nama tempat atau alamatnya.':'Isi dulu nama tempat atau alamatnya.';return}/* a name without a known town: look it up on the map, so the exit and the rest areas on the way are right */if(d!==st.to&&d.n===d.q&&d.n.length>2&&!knows(d))return map(()=>put(d));put(d)};
- function put(d){const nw=d!==st.to;if(nw){wu0=null;st.mn={};if(st.bb)Object.assign(st.bb,{sk:[],nx:[],pk:[],on:{}});st.ex=null;st.jl=null;lateOn=0;more=20;nearAll=0}st.to=d;/* "Dieng via Pejagan" */const b=nw&&d.n===d.q?d.n.replace(VIA,'').trim():'';if(b&&b!==d.n){const w=d.n.slice(b.length).toLowerCase(),o=st.to;st.to={n:b,q:b};const i=spot()?.v.findIndex(v=>w.includes(v.t.split(' (')[0].toLowerCase())||v.re.test(w))??-1;if(i>=0)st.jl=i;else st.to=o}if($('gn'))st.nm=$('gn').checked?1:0;save();if(nw&&spot())roads();else dlg.close()}}
+ function put(d){const nw=d!==st.to;if(nw){wu0=null;pvis=[];st.mn={};if(st.bb)Object.assign(st.bb,{sk:[],nx:[],pk:[],on:{}});st.ex=null;st.jl=null;lateOn=0;more=20;nearAll=0}st.to=d;/* "Dieng via Pejagan" */const b=nw&&d.n===d.q?d.n.replace(VIA,'').trim():'';if(b&&b!==d.n){const w=d.n.slice(b.length).toLowerCase(),o=st.to;st.to={n:b,q:b};const i=spot()?.v.findIndex(v=>w.includes(v.t.split(' (')[0].toLowerCase())||v.re.test(w))??-1;if(i>=0)st.jl=i;else st.to=o}if($('gn'))st.nm=$('gn').checked?1:0;save();if(nw&&spot())roads();else dlg.close()}}
 /* fuel estimate (trial), off until filled in. st.bb = {c car or -1, t tank, e 1 : km, n litres when filled in, u litres-equivalent km driven since (GPS), a last GPS point, v speed, p load, z height at that point, f fuel, r Rp per litre, l fill up before the tank is below l %, g fill up to g %,
    md 0 auto 1 by hand 2 no stops, sk [ids passed over], nx [ids put off to the next SPBU], pk [ids picked in Auto], on {id: fill up to %}, h closed} */
 const lt=x=>`${x<10?(Math.round(x*2)/2+'').replace('.',','):Math.round(x)} l`,bname=b=>b.c<0?'Mobil Anda':MOBIL[b.c][1];
@@ -1200,6 +1214,30 @@ function bclick(x){const k=x.bb;if(k==='off')return sure('Hapus data BBM?','Mobi
 /* clock: st.tm = departure 'HH:MM', empty = now; st.mn = {rest area id or stop: minutes there}, only filled in by hand and for places the user picked. Once GPS shows driving, now counts in any case.
    CK = {t0 minute of the day, S [{k key, d km, m minutes}] stops by distance, end arrival, stop minutes in all}, made for the list that is shown */
 let CK=null;
+/* driving view (st.pj): one screen that follows GPS, same shape as in the EV planner: 3 rest areas ahead, the next stopover, the destination; km, time left (with the planned stops before it), arrival. Kept after a reload */
+let pvis=[],ping=0;
+const pdu=m=>{m=Math.max(1,Math.round(m));return m<60?m+' mnt':`${Math.floor(m/60)} j ${m%60?m%60+' mnt':''}`.trim()};
+function pjgo(on){st.pj=on;document.activeElement?.blur?.();if(on&&st.m!=='gps')gps();else draw();if(!on)scrollTo(0,0)}
+/* stopovers that were reached (within 0.7 km) and left again (2 km) leave the route by themselves, so it does not lead back to them */
+function seen(){const p=[fix.lat,fix.lon];for(const w of[...st.wp]){if(!w.x)continue;const d=hav(...p,...w.x);if(d<.7)w.nr=1;else if(w.nr&&d>2){st.wp=st.wp.filter(y=>y!==w);delete w.nr;pvis.push(w.n);if(!st.wp.length)st.wo=0}}}
+/* minutes to a point d km ahead: 75 km/h on the toll road, and for the first 30 km the speed of now, so a slow stretch does not stretch the whole trip */
+const pmin=f=>{vx=V0;try{return f()}finally{vx=0}},pnow=d=>st.off||speed<=30?0:Math.min(d,30)*(60/Math.min(speed,120)-60/V0);
+function pjl(){const E=way(),F=fin(E||null),X=xo(),g=st.to&&goalCity()?.x,p=loc(),o=[],keep=CK,kb=bp;let l=E?enroute(E):st.off?[]:ahead();l=l.filter(y=>!gone(y.r)&&!past(y.d,X)&&y.d>.2);bp=null;
+ const row=(k,n,s,d,m,c)=>{const w=CK?tstop(c??d)+tgo(c??d):0,t=m+pnow(d)+w;o.push({k,n,s,d,m:t,a:hhmm(now()+t)})};
+ try{tplan(l,E,!!E);pmin(()=>{
+  l.slice(0,3).forEach(y=>row('r','Rest Area '+y.r.n,[y.r.b===1?'SPBU':y.r.b>0?'SPBU modular':'',y.r.kw>0?`SPKLU ${y.r.kw} kW`:'',y.r.ty?'Tipe '+y.r.ty:''].filter(Boolean).join(', ')||'Tanpa SPBU dan SPKLU',y.d,tway(y.d)));
+  const hr=st.wp.find(w=>w.x&&hav(...p,...w.x)<.7);if(hr)o.push({k:'s',n:hr.n,s:'Singgah',t:'Anda di sini'});const s=!hr&&CK?.S.find(s=>s.d>.2&&(s.o||st.wp.some(w=>wkey(w)===s.k)));if(s){const w=s.o||st.wp.find(w=>wkey(w)===s.k);row('s',w.n,'Singgah'+(s.m?`, berhenti ${pdu(s.m)}`:''),s.d+(s.t?s.t.km/2:0),tway(s.d)+s.e/2,s.d)}
+  if(st.to){if(F&&g){const hz=E?.thru?hrs(E,F.d+F.far):hrs(E,F.d)+(F.fh??street(F.far)),b=CK?CK.S.reduce((a,s)=>a+s.km,0):0;row('g',st.to.n,'Tujuan akhir',F.d+F.far+b,hz*60,1e9)}
+   else if(g){const d=hav(p[0],p[1],...g)*1.3;row('g',st.to.n,'Tujuan akhir',d,street(d)*60,1e9)}else o.push({k:'g',n:st.to.n,s:'Jarak belum diketahui'})}
+ })}finally{CK=keep;bp=kb}return o}
+function pjd(){const P=$('pj'),on=st.m==='gps',age=fix?Date.now()-fix.at:0,old=on&&fix&&age>6e4,top=(a,b,w)=>`<div class="pt"><p><b>${a}</b><small class="${w?'w':''}">${b}</small></p><button data-pj="0"><i>Lihat </i>rencana lengkap</button></div>`;P.hidden=false;
+ if(!on||!fix){P.innerHTML=top('Tampilan perjalanan',on?'Mencari lokasi':'GPS mati',!on)+`<div class="pz"><p>${esc(note||(on?'Mencari lokasi Anda. Izinkan lokasi kalau ditanya.':'Nyalakan GPS supaya jaraknya mengikuti perjalanan.'))}</p>${on?'':'<button data-pj="1">Nyalakan GPS</button>'}</div>`;return}
+ const l=pjl(),dr=dirs().find(d=>d[1]===st.dir&&(d[0]===st.c||d[1]==='B'))?.[3]||'',where=st.off?'Di luar tol':`Tol ${sec(st.c,st.s)} KM ${kmN(st.c,st.s)}${dr?', arah '+dr:''}`,g=st.to&&goalCity()?.x,here=g&&hav(fix.lat,fix.lon,...g)<.5,none=!l.some(r=>r.k==='r');
+ const stat=old?`GPS terputus sejak ${hhmm(new Date(fix.at).getHours()*60+new Date(fix.at).getMinutes())}, angka belum berubah`:`GPS aktif ±${Math.round(fix.acc)} m. Belum termasuk macet`;
+ P.innerHTML=top(esc(where),stat,old)+`<ol class="pr${old?' o':''}">${none?`<li class="m"><span>${st.to?st.off&&!way()&&!known()?'Exit tol ke tujuan belum dikenali.':'Tidak ada rest area lagi sampai tujuan.':st.off?'Isi tujuan akhir supaya rest area di jalur Anda terlihat.':'Tidak ada rest area lagi di depan untuk arah ini.'}</span></li>`:''}${l.map(r=>`<li class="${r.k}"><div class="n"><b>${esc(r.n)}</b><span>${esc(r.s)}</span></div>${r.k==='g'&&here?'<div class="v"><b>Sudah sampai</b></div>':r.t?`<div class="v"><b>${r.t}</b></div>`:r.d==null?'':`<div class="v"><b>${dist(r.d)}</b><span>${pdu(r.m)}</span><span>${r.a.includes(' (+1 ')?'besok '+r.a.slice(0,5):'tiba '+r.a}</span></div>`}</li>`).join('')}${st.to?'':'<li class="m"><span>Tujuan akhir belum diisi</span><button data-pj="2">Isi tujuan</button></li>'}</ol>`}
+$('pj').onclick=e=>{const k=e.target.closest('[data-pj]')?.dataset.pj;if(k==='0')pjgo(0);else if(k==='1')pjgo(1);else if(k==='2')goal()};
+/* a phone that stands still may send no new position: ask for one before calling GPS lost */
+setInterval(()=>{if(!st.pj||document.hidden)return;if(st.m==='gps'&&fix&&Date.now()-fix.at>25e3&&Date.now()-ping>2e4){ping=Date.now();navigator.geolocation.getCurrentPosition(onFix,()=>{},{enableHighAccuracy:true,maximumAge:0,timeout:15000})}if(!busy())draw()},5000);
 const drv=()=>st.m==='gps'&&speed>30,now=()=>{const d=new Date;return d.getHours()*60+d.getMinutes()},dep=()=>{const m=!drv()&&/^(\d\d):(\d\d)$/.exec(st.tm||'');return m?+m[1]*60+ +m[2]:now()};
 const hhmm=t=>{t=Math.round(t);const d=Math.floor(t/1440),p=x=>String(x).padStart(2,'0');t-=d*1440;return`${p(Math.floor(t/60))}.${p(t%60)}${d?` (+${d} hari)`:''}`};
 const wkey=w=>D.ra.find(r=>w.c&&w.x&&r.x[0]===w.x[0]&&r.x[1]===w.x[1])?.id||w.w,smin=k=>st.mn?.[k]||0;
@@ -1262,7 +1300,7 @@ function sclick(b){const x=b.dataset,l=rget(),v=$('svn')?.value.trim(),same=n=>l
  if(x.svx){const y=l.find(y=>y.id===+x.svx);if(y)sure('Hapus rute ini?',y.n,'Ya, hapus',()=>{const l=rget(),i=l.findIndex(z=>z.id===y.id);if(i<0)return saved();sgone=[i,l[i]];l.splice(i,1);rput(l);rnum();saved(`Rute "${y.n}" dihapus.`)});return 1}
  if(!x.sv)return 0;if(x.sv==='u'){const[i,y]=sgone;l.splice(i,0,y);rput(l);rnum();sgone=null;saved(`Rute "${y.n}" dikembalikan.`);return 1}
  if(!v){saved('Isi nama rutenya dulu.');$('svn').focus();return 1}const y=same(v);if(x.sv==='t')sput(v,y?.id);else if(!y)sput(v);else if(x.sv==='b'){let i=2;while(same(`${v} (${i})`))i++;sput(`${v} (${i})`)}else saved('',v);return 1}
-$('sv').onclick=()=>{sgone=null;saved()};addEventListener('storage',e=>{if(e.key===RK)rnum()});rnum();
+$('pb').onclick=()=>pjgo(1);$('sv').onclick=()=>{sgone=null;saved()};addEventListener('storage',e=>{if(e.key===RK)rnum()});rnum();
 /* the clock moves on; not while something is being filled in */
 const busy=()=>dlg.open||yn.open||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||'');let tick=now();const ticks=()=>{if(now()!==tick&&!busy()&&!document.hidden){tick=now();draw()}};setInterval(ticks,5000);document.addEventListener('visibilitychange',ticks);
 /* dialogs */
@@ -1303,7 +1341,7 @@ $('to').onclick=e=>{const h=e.target.dataset;if(h.hx)return unstop(h.hx);if('ha'
 $('wb').onclick=e=>{if(e.target.closest('#wq'))return rqr();if(e.target.closest('a')&&st.m!=='gps'){e.preventDefault();return st.qr?rqr():rgo()}if(e.target.closest('#wo,#wo2'))st.wp.length||!spot()?stops():roads()};
 $('dirs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=dirs()[b.dataset.d];if(d[0]!==st.c)ref=null;st.c=d[0];st.dir=d[1];st.s=d[2];draw()};
 $('rs').onclick=()=>sure('Reset semua pilihan?','Posisi kembali ke awal, tujuan dan tempat singgah dikosongkan. Rute tersimpan tidak ikut terhapus.','Ya, reset',reset);
-function reset(){wu0=null;const o=JSON.stringify({...st,m:'man'});stop();/* the car stays, its tank starts full again */const b=st.bb;st={...JSON.parse(ST0),qr:st.qr};if(b)st.bb={...b,n:b.t,u:0,a:null,z:null,sk:[],nx:[],pk:[],on:{}};note='';open=null;more=20;undo=o;undoT='Semua pilihan sudah dikembalikan ke awal.';$('fil').scrollLeft=0;draw();scrollTo(0,0);setTimeout(()=>{if(undo===o){undo=null;if(!dlg.open)draw()}},12000)};
+function reset(){wu0=null;pvis=[];const o=JSON.stringify({...st,m:'man'});stop();/* the car stays, its tank starts full again */const b=st.bb;st={...JSON.parse(ST0),qr:st.qr};if(b)st.bb={...b,n:b.t,u:0,a:null,z:null,sk:[],nx:[],pk:[],on:{}};note='';open=null;more=20;undo=o;undoT='Semua pilihan sudah dikembalikan ke awal.';$('fil').scrollLeft=0;draw();scrollTo(0,0);setTimeout(()=>{if(undo===o){undo=null;if(!dlg.open)draw()}},12000)};
 $('msg').onclick=e=>{if(e.target.id==='undo'){st=JSON.parse(undo);undo=null;return draw()}};$('usetol').onclick=()=>{const n=snap(st.off[0],st.off[1])[0];st.off=null;st.c=n.c;st.s=n.s;forced=true;draw()};
 $('out').onclick=e=>{const v=e.target.closest('[data-late]');if(v){e.preventDefault();return warn({id:v.dataset.late,u:v.href})}const g=e.target.closest('[data-stg]');if(g){e.preventDefault();const p={w:g.dataset.w,...place(g.dataset.stg)};return(rdr=()=>show('Mampir ke '+p.n,frm()+stg([p])+road()))()}const b=e.target.closest('button');if(!b)return;if(b.id==='pk')return doPrint();if('rj'in b.dataset)return ropen();if(b.dataset.wr)return unstop(b.dataset.wr);if(b.dataset.rd)return rset(b.dataset);if('jo'in b.dataset)return jopen();if('jt'in b.dataset){st.jo=st.jo?0:1;return draw()}if(b.dataset.jn)return jdirs(b.dataset.jn,+b.dataset.jk);if('xe'in b.dataset)return roads();if(bact(b.dataset))return;if('na'in b.dataset){nearAll=!nearAll;more=20;return draw()}if('gn'in b.dataset){goneOn=!goneOn;return draw()}if('go'in b.dataset)goal();else if(b.dataset.m){st.q=+b.dataset.m;more=20;if(st.q===1&&!st.qc)find();else draw()}else if(b.dataset.c){if(b.dataset.tc)st.tab=+b.dataset.tc;st.qc=JSON.parse(b.dataset.c);st.q=1;more=20;draw();$('fil').scrollIntoView()}else if(b.id==='qf')find();else if(b.id==='qp')manual();else if(b.id==='qg')goal();else if(b.dataset.w){const p=b.previousElementSibling.dataset.late;if(p&&b.getAttribute('aria-pressed')!=='true')warn({id:p,w:b.dataset.w});else addStop(b.dataset.w,b.dataset.wi)}else if(b.id==='xe')roads();else if(b.id==='late'){lateOn=!lateOn;draw()}else if(b.dataset.ai)ask(b.dataset.ai);else if(b.dataset.op){open=open===b.dataset.op?null:b.dataset.op;draw()}else if(b.id==='more'){more+=20;draw()}else if(b.id==='less'){more=20;draw();$('more')?.scrollIntoView({block:'center'})}};
 /* on to a connecting road: which way? */
@@ -1323,7 +1361,7 @@ $('db').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.da
 $('db').oninput=e=>{const i=e.target.id;if(/^b[a-z]$/.test(i))return binput(i);if(i==='fq')places(e.target.value);if(i==='qi')found(e.target.value);if(i==='fk'||i==='fr'){tmp.s=Math.max(first(tmp.c),Math.min(last(tmp.c),+e.target.value||0));$(i==='fk'?'fr':'fk').value=tmp.s;kmText()}};
 $('db').onchange=e=>{if(setMin(e))return;if(/^b[a-z]$/.test(e.target.id))return binput(e.target.id,1);if(e.target.id==='jh'){st.jh=e.target.value;save();return jshow()}if(e.target.id==='fc'){tmp.c=e.target.value;tmp.s=Math.max(first(tmp.c),Math.min(last(tmp.c),tmp.s));pick()}else if(e.target.id==='fk')e.target.value=tmp.s};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.m==='gps')navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{})});
-draw();
+if(st.pj)pjgo(1);else draw();
 /* new version: load it by itself, but never in the middle of GPS use or an open dialog */
 if('serviceWorker'in navigator&&document.querySelector('link[rel=manifest]')){const had=navigator.serviceWorker.controller;let fresh=false;
  const apply=()=>{if(fresh&&st.m!=='gps'&&!dlg.open&&!yn.open){fresh=false;location.reload()}};
