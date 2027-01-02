@@ -225,9 +225,10 @@ dialog::backdrop{background:#000000a6}.dh{display:flex;justify-content:space-bet
 .pr.pr li .n .ico{font-size:clamp(11px,3.7vw,13px);gap:.22em}.pr.pr .ico i{font-size:11px}.pr.pr.tw li{column-gap:7px}}
 @media(max-width:559px){.top :is(#ts,.tq #te){width:98px;padding-left:2px;padding-right:2px}}
 .top #fbx .fa{margin-left:auto;background:none;color:#fff;border:1.5px solid #ffffffa6;font-weight:700;text-align:center}.top #fbx p:has(.fa){flex-wrap:wrap}
+#ta:not(:empty){display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}#ta .fu{font-size:15px;padding:2px 9px}
 </style></head><body>
 <header class="top"><div class="w">
-<div class="bar"><h1>Rest Area, SPBU, SPKLU</h1><a href="https://bintoix-dev.github.io/Kulineran/">Kuliner</a></div><div class="bar"><p>Engineered by&nbsp;IB&nbsp;™ <span id="kv">RA-20270102-1743</span></p><a href="https://bintoix-dev.github.io/ev-planner/">EV Road Trip Planner</a></div>
+<div class="bar"><h1>Rest Area, SPBU, SPKLU</h1><a href="https://bintoix-dev.github.io/Kulineran/">Kuliner</a></div><div class="bar"><p>Engineered by&nbsp;IB&nbsp;™ <span id="kv">RA-20270102-1745</span></p><a href="https://bintoix-dev.github.io/ev-planner/">EV Road Trip Planner</a></div>
 <p id="pos" aria-live="polite"></p><div class="sr"><p id="sub"></p><button id="rs">Reset</button></div>
 <div class="two"><button id="gps"></button><button id="man"></button></div>
 <button id="pb">Tampilan perjalanan<small>Rest area 2 jam ke depan, mengikuti GPS</small></button><button id="car"></button><button id="sv"></button>
@@ -240,7 +241,7 @@ dialog::backdrop{background:#000000a6}.dh{display:flex;justify-content:space-bet
 <footer><div class="w"><p>Jarak dan menit adalah perkiraan. Fasilitas, tenant, dan daya SPKLU bisa berubah: cek PLN Mobile atau Google Maps sebelum mengandalkannya.</p>
 <p>Toilet, musala, dan tempat makan mengikuti standar rest area, belum dicek satu per satu. Sumber: catatan perjalanan pribadi, spklu.web.id (Des 2026), daftar rest area Jasa Marga lewat detikcom (Mar 2025), GridOto (Mar 2025), dan Medcom (Des 2026). Tipe A/B/C: Mojok (2023), Fortune IDN (Mar 2026), dan Auto2000, dikosongkan bila datanya meragukan. SPBU dan sebagian merek: Overture Maps (Des 2026), belum dicek satu per satu, jadi merek dan lokasi bisa berubah atau meleset. BBM per SPBU: daftar SPBU tanpa Pertalite dari Pertamina lewat detikFinance (Mei 2026) dan daftar Pertamax Green 95 lewat Otodriver (Jun 2026). Selain itu hanya kebiasaan umum per merek. Nama dan KM exit tol: Wikipedia (Des 2026), exit untuk tiap tujuan adalah perkiraan. Bentuk jalan tol dan sebagian lokasi: © kontributor OpenStreetMap, Overture Maps. Perkiraan BBM (uji coba): isi tangki dan hasil uji konsumsi dari OtoDriver, GridOto, Otomotifnet, detikOto, Autofun, Carmudi, dan Oto.com, harga dari Bisnis.com (22 Des 2026). Ketinggian: Terrain Tiles di AWS (Mapzen, antara lain dari SRTM). Hitungannya kasar dan bukan pengganti penunjuk BBM di mobil.</p>
 <p>Lokasi Anda hanya dipakai di HP ini dan tidak dikirim ke mana pun, kecuali Anda membuka tautan Google Maps. Tujuan akhir dan perhentian juga hanya disimpan di HP ini, dan terkirim ke Google Maps saat Anda membuka rutenya. Nama tempat yang Anda cari di peta dikirim ke OpenStreetMap untuk dicarikan. Saat menyetir, minta penumpang yang mengoperasikan.</p>
-<p id="ver">Versi RA-20270102-1743 (2 Jan 2027, 17.43 WIB)</p></div></footer>
+<p id="ver">Versi RA-20270102-1745 (2 Jan 2027, 17.45 WIB)</p></div></footer>
 <div id="wb" hidden></div>
 <section id="pj" aria-label="Tampilan perjalanan" hidden></section>
 <div id="pr"></div>
@@ -1355,6 +1356,8 @@ addEventListener('resize',sfit);
 /* back to what the web suggests, in one tap: shown only when something was picked, skipped or moved by hand. Stopovers stay; can be undone */
 const bman=()=>{const b={...BD,...st.bb};return!!st.bb&&!!(b.md||b.pk.length||b.sk.length||b.nx.length)},abtn=c=>bman()?`<button class="${c}" data-ba="1">Kembali ke Auto</button>`:'';
 function bauto(){const o=JSON.stringify({...st,m:st.m==='gps'?'gps':'man'});st.bb={...BD,...st.bb,md:0,pk:[],sk:[],nx:[],on:{}};if(st.pj)return draw();undo=o;undoT='Tempat isi bensin kembali ke Auto.';draw();setTimeout(()=>{if(undo===o){undo=null;if(!dlg.open)draw()}},12000)}
+/* fuel left at the final destination, at the right of the arrival time; same plan and colours as the fill-up boxes */
+const eleft=()=>{if(!fon()||!bp||bp.end==null)return'';const no=bp.empty||bp.end<=0;return`<b class="fu ${no?'fr':flv(bp.end)}">${no?'bensin tidak cukup':`sisa bensin ${fpc(bp.end)}%`}</b>`};
 function fline(){const b=st.bb;if(b?.h)return'';const h=`<p>${ic('fuel')} Isi bensin</p>`;if(!b)return h+'<button class="fj">+ Isi data mobil</button>';const k=bp;if(st.tab||!bp){const E=way();bplan(E?enroute(E):st.off?[]:ahead(),E,1)}const P=bp;bp=k;if(!P)return'';
  const L=P.stops.filter(s=>s.fill>.01||s.pk),my=s=>s.pk||b.md===1;return(L.length?h.replace('</p>',` ${L.length}x${abtn('fa')}</p>`):h.replace('</p>',abtn('fa')+'</p>'))+(L.length?`<ul>${L.map(s=>`<li><button class="fk${my(s)?' my':''}" data-fk="${s.id}">${my(s)?'✓ ':''}<b>${esc(s.n)}</b>${tpi(s.id).replace('belum diketahui','?')}<small><span class="fu ${flv(s.left)}" aria-label="Sisa bensin saat tiba ${s.left<=0?'habis':fpc(s.left)+'%'}">${s.left<=0?'habis':'sisa '+fpc(s.left)+'%'}</span>${my(s)?' pilihan Anda':''}</small></button></li>`).join('')}</ul>`:P.end>0&&!P.empty?'<span>Cukup tanpa isi</span>':P.end==null?'':'<button class="fj">Tidak cukup, atur</button>')}
 /* clock: st.tm = departure 'HH:MM', empty = now; st.mn = {rest area id or stop: minutes there}, only filled in by hand and for places the user picked. Once GPS shows driving, now counts in any case.
@@ -1435,7 +1438,7 @@ function tcard(x){const s=CK&&CK.l&&CK.S.find(s=>s.k===x.r.id);return s?`<div cl
 function setMin(e){const i=e.target,k=i.dataset.mk;if(!k)return;const b=i.closest('.tb'),v=u=>Math.max(0,Math.round(+b.querySelector(`[data-u=${u}]`).value||0)),t=Math.min(2880,v('h')*60+v('m'));st.mn={...st.mn,[k]:t};save();setTimeout(()=>{const a=document.activeElement;if(a!==i&&a?.dataset?.mk===k)return;draw()},120);return 1}
 $('out').addEventListener('change',setMin);$('out').addEventListener('focusout',e=>{if(e.target.dataset.mk)setMin(e)});
 function tbar(){const a=!st.tm||drv(),i=$('ti'),n=hhmm(now());$('tn').hidden=a;$('tl').classList.toggle('on',!a);$('tv').textContent=a?n+', sekarang':st.tm.replace(':','.');if(document.activeElement!==i)i.value=a?n.replace('.',':'):st.tm;
- $('ta').innerHTML=!st.tab&&st.to&&CK&&CK.end?`Tiba di ${esc(st.to.n)} <b>± ${hhmm(CK.end)}</b>${CK.stop?`, termasuk berhenti ${hm(CK.stop).replace('±','')}`:''}${CK.km>1?`${CK.stop?' dan':', termasuk'} singgah ± ${dist(CK.km)}`:''}`:''}
+ $('ta').innerHTML=!st.tab&&st.to&&CK&&CK.end?`<span>Tiba di ${esc(st.to.n)} <b>± ${hhmm(CK.end)}</b>${CK.stop?`, termasuk berhenti ${hm(CK.stop).replace('±','')}`:''}${CK.km>1?`${CK.stop?' dan':', termasuk'} singgah ± ${dist(CK.km)}`:''}</span>${eleft()}`:''}
 /* the time field lies unseen over its label; a phone opens the clock by itself, a mouse needs a push */
 $('ti').onclick=e=>{if(matchMedia('(pointer:fine)').matches)try{e.target.showPicker()}catch{}};
 $('tn').onclick=()=>{st.tm='';draw()};$('ti').onchange=e=>{st.tm=e.target.value;e.target.blur();draw()};
